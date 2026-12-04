@@ -204,3 +204,59 @@ footer>div:hover {
         height: 220px;
     }
 }
+
+/* S2-07: Advanced CSS Animations */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.featured-card,
+.recent-post {
+    animation: cardEntrance 0.5s ease-out;
+}
+
+.recent-post {
+    transition: box-shadow 0.3s ease;
+}
+
+.recent-post:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.featured-button,
+a {
+    transition: color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+a:focus-visible,
+.featured-button:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 4px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .featured-card,
+    .recent-post {
+        animation: none;
+        transition: none;
+    }
+
+    .featured-button,
+    a {
+        transition: none;
+    }
+}
