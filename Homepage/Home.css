@@ -204,3 +204,22 @@ footer>div:hover {
         height: 220px;
     }
 }
+/* Mobile Layout Improvements */
+@media (max-width: 600px) {
+    .navbar,
+    .nav-right,
+    .navbar-post,
+    footer {
+        flex-wrap: wrap;
+    }
+
+    .right-content {
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    .featured-button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
