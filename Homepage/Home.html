@@ -10,6 +10,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
     <link rel="stylesheet" href="./Home.css">
 </head>
 
@@ -21,52 +22,67 @@
             </nav>
             <nav class="nav-right">
                <div><a href="Home.html">Home</a></div>
-                <div><a href="">All Posts</a></div>
-                <div><a href="">About</a></div>
+                <div><a href="#posts">All Posts</a></div>
+                <div><a href="#about">About</a></div>
             </nav>
         </div>
-        <div class="heading" >
+        <div class="heading" id="about">
             <h1>Video game reviews, guides, and analysis</h1>
         </div>
         <div class="featured-card">
             <div class="left-content">
-                <div class="featured-media"><iframe title="Grand theft auto six image"
-                        src="https://giphy.com/embed/jMB6OVJDqhH5oHn4Bd" allowFullScreen></iframe></div>
+                <div class="featured-media">
+                    <img src="./Jason_Lucia_Lock_And_Load_landscape.jpg"
+                        alt="Jason and Lucia in Grand Theft Auto VI">
+                </div>
             </div>
             <div class="right-content">
                 <p class="path">FEATURED / GTA VI</p>
                 <h2 class="right-header">Are you ready for the release of GTA VI?</h2>
                 <p class="quick-overview">These are some of the things you need to know in order to prepare.</p>
-                <button class="featured-button" type="button" onclick="window.location.href=''"><strong>Read Featured Post &rarr;</strong></button>
+                <a class="featured-button" href="../Article/article.html"><strong>Read Featured Post &rarr;</strong></a>
             </div>
         </div>
-        <div class="latest-post">
+        <div class="latest-post" id="posts">
             <h3>Latest posts</h3>
             <nav class="navbar-post">
-                <div><a href="">All posts</a></div>
-                <div><a href="">Reviews</a></div>
-                <div><a href="">Guides</a></div>
-                <div><a href="">Strategy</a></div>
+                <div><a href="#posts">All posts</a></div>
+                <div><a href="#posts">Reviews</a></div>
+                <div><a href="#posts">Guides</a></div>
+                <div><a href="#posts">Strategy</a></div>
             </nav>
             </div>
             <div class="recent-post">
                 <div class="game-card">
                     <div class="game-card-media">
-                        <iframe src="https://giphy.com/embed/2sknT2y7kTwguxYNUF"
-                        title="Grand theft auto six image" class="giphy-embed" allowfullscreen></iframe>
+                        <img src="./Jason_Lucia_Lock_And_Load_landscape.jpg"
+                            alt="Jason and Lucia in Grand Theft Auto VI">
                     </div>
                     <div class="game-card-content">
                         <p class="game-card-path">REVIEW / GTA VI</p>
                         <h4><strong>Why GTA VI is a must this year</strong></h4>
                         <p>A look at whats to come.</p>
-                        <a href="">Read post &rarr;</a>
+                        <a href="../Article/article.html">Read post &rarr;</a>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-media">
+                        <img src="../Article/GTA%20V%20picture.jpeg"
+                            alt="Los Santos from Grand Theft Auto V">
+                    </div>
+                    <div class="game-card-content">
+                        <p class="game-card-path">FEATURED / GTA V</p>
+                        <h4><strong>Why Los Santos Feels Alive</strong></h4>
+                        <p>A look at the world that makes Grand Theft Auto V memorable.</p>
+                        <a href="../Article/article.html">Read post &rarr;</a>
                     </div>
                 </div>
             </div>
+
             <footer>Game Notes &middot;&MediumSpace;
                 <div> <a href="Home.html">Home</a></div>
-               <div><a href="">&MediumSpace;/&MediumSpace;All posts</a></div>
-                <div><a href="">&MediumSpace;/&MediumSpace;About</a></div>
+               <div><a href="#posts">&MediumSpace;/&MediumSpace;All posts</a></div>
+                <div><a href="#about">&MediumSpace;/&MediumSpace;About</a></div>
             </footer>
             </main>
             
