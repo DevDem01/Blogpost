@@ -198,3 +198,61 @@
         box-sizing: border-box;
     }
 }
+
+/* S2-05: Live Gaming Deals */
+
+.live-deals {
+    margin: 20px;
+    padding: 20px;
+    background-color: #1E293B;
+    border-radius: 10px;
+}
+
+.deals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.deal-card {
+    background-color: #0F172A;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.deal-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.deal-card h4 {
+    color: #F8FAFC;
+}
+
+.deal-card p {
+    color: #CBD5E1;
+}
+
+.deal-card .deal-savings {
+    color: #4ADE80;
+    font-weight: bold;
+}
+
+.deal-card a {
+    color: #67E8F9;
+}
+
+.deals-source {
+    color: #CBD5E1;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .deals-grid {
+        grid-template-columns: 1fr;
+    }
+}
