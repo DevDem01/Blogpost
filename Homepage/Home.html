@@ -11,6 +11,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./Home.css">
+    <script src="./Home.js" defer></script>
 </head>
 
 <body>
@@ -21,8 +22,8 @@
             </nav>
             <nav class="nav-right">
                <div><a href="Home.html">Home</a></div>
-                <div><a href="#posts">All Posts</a></div>
-                <div><a href="">About</a></div>
+                <div><a href="#posts" data-filter="all">All Posts</a></div>
+                <div><a href="../about.html">About</a></div>
             </nav>
         </div>
         <div class="heading" >
@@ -43,14 +44,14 @@
         <div class="latest-post" id="posts">
             <h3>Latest posts</h3>
             <nav class="navbar-post">
-                <div><a href="#posts">All posts</a></div>
-                <div><a href="">Reviews</a></div>
-                <div><a href="">Guides</a></div>
-                <div><a href="">Strategy</a></div>
+                <div><a href="#posts" data-filter="all" class="active">All posts</a></div>
+                <div><a href="#posts" data-filter="reviews">Reviews</a></div>
+                <div><a href="#posts" data-filter="guides">Guides</a></div>
+                <div><a href="#posts" data-filter="strategy">Strategy</a></div>
             </nav>
             </div>
             <div class="recent-post">
-                <div class="game-card">
+                <div class="game-card" data-category="strategy">
                     <div class="game-card-media">
                         <img src="../fortnite_image.jpg"
                         alt="Fortnite Storm">
@@ -62,7 +63,7 @@
                         <a href="../fortnite.html">Read post &rarr;</a>
                     </div>
                 </div>
-                <div class="game-card">
+                <div class="game-card" data-category="reviews">
                     <div class="game-card-media">
                         <img src="../GTA V picture.jpeg"
                         alt="Grand Theft Auto V Los Santos">
@@ -74,7 +75,7 @@
                         <a href="../article.html">Read post &rarr;</a>
                     </div>
                 </div>
-                <div class="game-card">
+                <div class="game-card" data-category="guides">
                     <div class="game-card-media">
                         <img src="../minecraft_image.jpg"
                         alt="Minecraft World at Night">
@@ -89,8 +90,8 @@
             </div>
             <footer>Game Notes &middot;&MediumSpace;
                 <div> <a href="Home.html">Home</a></div>
-               <div><a href="#posts">&MediumSpace;/&MediumSpace;All posts</a></div>
-                <div><a href="">&MediumSpace;/&MediumSpace;About</a></div>
+               <div><a href="#posts" data-filter="all">&MediumSpace;/&MediumSpace;All posts</a></div>
+                <div><a href="../about.html">&MediumSpace;/&MediumSpace;About</a></div>
             </footer>
             </main>
 

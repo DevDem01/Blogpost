@@ -137,7 +137,7 @@ a {
     color: #CBD5E1;
 }
 
-.navbar-post>div:hover {
+.navbar-post .active {
     text-decoration-line: underline;
     color: #67E8F9;
 
@@ -155,6 +155,7 @@ a {
     box-sizing: border-box;
     flex: 1;
     min-width: 0;
+    max-width: calc((100% - 40px)/3);
 }
 
 .game-card-media {
@@ -221,5 +222,9 @@ footer>div:hover {
 
     .recent-post {
         flex-direction: column;
+    }
+
+    .game-card {
+        max-width: 100%
     }
 }
