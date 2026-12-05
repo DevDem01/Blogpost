@@ -20,12 +20,12 @@ main {
   padding: 0 20px;
 }
 
-article h2 {
+article h1 {
   font-size: 36px;
   margin-bottom: 10px;
 }
 
-article h3 {
+article h2 {
   margin-top: 30px;
   color: #e2e8f0;
 }
@@ -52,7 +52,7 @@ article img {
     align-items: flex-start;
   }
 
-  article h2 {
+  article h1 {
     font-size: 28px;
   }
 
