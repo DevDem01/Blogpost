@@ -1,10 +1,8 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase-config.js";
+import { isSupabaseConfigured, supabase } from "./supabase-client.js";
 
 const authPanel = document.querySelector("[data-auth-panel]");
-const favoriteButtons = [...document.querySelectorAll(".favorite-toggle[data-post-id]")];
 
-if (authPanel && favoriteButtons.length) {
+if (authPanel) {
   const form = authPanel.querySelector("[data-auth-form]");
   const sessionPanel = authPanel.querySelector("[data-auth-session]");
   const userLabel = authPanel.querySelector("[data-auth-user]");
@@ -21,7 +19,7 @@ if (authPanel && favoriteButtons.length) {
   };
 
   const updateFavoriteButtons = () => {
-    for (const button of favoriteButtons) {
+    document.querySelectorAll(".favorite-toggle[data-post-id]").forEach((button) => {
       const postId = button.dataset.postId;
       const isSaved = savedPostIds.has(postId);
       button.setAttribute("aria-pressed", String(isSaved));
@@ -33,10 +31,10 @@ if (authPanel && favoriteButtons.length) {
             ? "Remove from favorites"
             : "Save to favorites";
       button.disabled = !userId || favoritesLoading || favoritesError || busyPostIds.has(postId);
-    }
+    });
   };
 
-  const loadFavorites = async (supabase, activeUserId, generation) => {
+  const loadFavorites = async (activeUserId, generation) => {
     const { data, error } = await supabase
       .from("favorites")
       .select("post_id")
@@ -53,49 +51,44 @@ if (authPanel && favoriteButtons.length) {
     }
   };
 
-  if (
-    SUPABASE_URL.includes("YOUR_PROJECT_ID") ||
-    SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY")
-  ) {
+  const applySession = async (session) => {
+    const generation = ++refreshGeneration;
+    const nextUserId = session?.user.id ?? null;
+    if (userId !== nextUserId) {
+      savedPostIds.clear();
+    }
+    userId = nextUserId;
+    form.hidden = Boolean(userId);
+    sessionPanel.hidden = !userId;
+    userLabel.textContent = session?.user.email ?? "";
+    favoritesLoading = Boolean(userId);
+    favoritesError = false;
+    updateFavoriteButtons();
+
+    if (userId) {
+      try {
+        await loadFavorites(userId, generation);
+      } catch (error) {
+        if (generation === refreshGeneration) {
+          favoritesError = true;
+        }
+        throw error;
+      } finally {
+        if (generation === refreshGeneration) {
+          favoritesLoading = false;
+          updateFavoriteButtons();
+        }
+      }
+    }
+  };
+
+  if (!isSupabaseConfigured || !supabase) {
     setStatus("Authentication is not configured. Add your Supabase project URL and publishable key in supabase-config.js.");
     form.querySelectorAll("button").forEach((button) => {
       button.disabled = true;
     });
     updateFavoriteButtons();
   } else {
-    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-    const applySession = async (session) => {
-      const generation = ++refreshGeneration;
-      const nextUserId = session?.user.id ?? null;
-      if (userId !== nextUserId) {
-        savedPostIds.clear();
-      }
-      userId = nextUserId;
-      form.hidden = Boolean(userId);
-      sessionPanel.hidden = !userId;
-      userLabel.textContent = session?.user.email ?? "";
-      favoritesLoading = Boolean(userId);
-      favoritesError = false;
-      updateFavoriteButtons();
-
-      if (userId) {
-        try {
-          await loadFavorites(supabase, userId, generation);
-        } catch (error) {
-          if (generation === refreshGeneration) {
-            favoritesError = true;
-          }
-          throw error;
-        } finally {
-          if (generation === refreshGeneration) {
-            favoritesLoading = false;
-            updateFavoriteButtons();
-          }
-        }
-      }
-    };
-
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const formData = new FormData(form);
@@ -140,42 +133,48 @@ if (authPanel && favoriteButtons.length) {
       }
     });
 
-    for (const button of favoriteButtons) {
-      button.addEventListener("click", async () => {
-        const postId = button.dataset.postId;
-        if (!userId || favoritesLoading || busyPostIds.has(postId)) {
-          return;
-        }
+    document.addEventListener("click", async (event) => {
+      const button = event.target instanceof Element
+        ? event.target.closest(".favorite-toggle[data-post-id]")
+        : null;
+      if (!button) {
+        return;
+      }
+      const postId = button.dataset.postId;
+      if (!userId || favoritesLoading || busyPostIds.has(postId)) {
+        return;
+      }
 
-        const activeUserId = userId;
-        const wasSaved = savedPostIds.has(postId);
-        busyPostIds.add(postId);
+      const activeUserId = userId;
+      const wasSaved = savedPostIds.has(postId);
+      busyPostIds.add(postId);
+      updateFavoriteButtons();
+      try {
+        const result = wasSaved
+          ? await supabase.from("favorites").delete().eq("user_id", activeUserId).eq("post_id", postId)
+          : await supabase.from("favorites").insert({ user_id: activeUserId, post_id: postId });
+
+        if (result.error && result.error.code !== "23505") {
+          throw result.error;
+        }
+        if (userId === activeUserId) {
+          if (wasSaved) {
+            savedPostIds.delete(postId);
+            setStatus("Favorite removed.");
+          } else {
+            savedPostIds.add(postId);
+            setStatus(result.error ? "This post is already in your favorites." : "Post saved to favorites.");
+          }
+        }
+      } catch (error) {
+        setStatus(`Could not update favorite: ${error.message}`);
+      } finally {
+        busyPostIds.delete(postId);
         updateFavoriteButtons();
-        try {
-          const result = wasSaved
-            ? await supabase.from("favorites").delete().eq("user_id", activeUserId).eq("post_id", postId)
-            : await supabase.from("favorites").insert({ user_id: activeUserId, post_id: postId });
+      }
+    });
 
-          if (result.error && result.error.code !== "23505") {
-            throw result.error;
-          }
-          if (userId === activeUserId) {
-            if (wasSaved) {
-              savedPostIds.delete(postId);
-              setStatus("Favorite removed.");
-            } else {
-              savedPostIds.add(postId);
-              setStatus(result.error ? "This post is already in your favorites." : "Post saved to favorites.");
-            }
-          }
-        } catch (error) {
-          setStatus(`Could not update favorite: ${error.message}`);
-        } finally {
-          busyPostIds.delete(postId);
-          updateFavoriteButtons();
-        }
-      });
-    }
+    document.addEventListener("game-notes-posts-updated", updateFavoriteButtons);
 
     supabase.auth.onAuthStateChange((_event, session) => {
       void applySession(session).catch((error) => {
