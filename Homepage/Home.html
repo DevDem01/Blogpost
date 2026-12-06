@@ -10,6 +10,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
     <link rel="stylesheet" href="./Home.css">
 </head>
 
@@ -22,78 +23,61 @@
             <nav class="nav-right">
                <div><a href="Home.html">Home</a></div>
                 <div><a href="#posts">All Posts</a></div>
-                <div><a href="">About</a></div>
+                <div><a href="#about">About</a></div>
             </nav>
         </div>
-        <div class="heading" >
+        <div class="heading" id="about">
             <h1>Video game reviews, guides, and analysis</h1>
         </div>
-        <div class="featured-card">
+        <div class="featured-card" data-featured-post="gta-vi-preparation">
             <div class="left-content">
-                <div class="featured-media"><img src="../minecraft_main_image.jpg"
-                        alt="Minecraft World with a Castle"></div>
+                <div class="featured-media">
+                </div>
             </div>
             <div class="right-content">
-                <p class="path">FEATURED / MINECRAFT</p>
-                <h2 class="right-header">What Makes Minecraft Worth Coming Back To?</h2>
-                <p class="quick-overview">How a simple set of tools gives players room to make their own goals.</p>
-                <button class="featured-button" type="button" onclick="window.location.href='../minecraft_main.html'"><strong>Read Featured Post &rarr;</strong></button>
+                <p class="path"></p>
+                <h2 class="right-header"></h2>
+                <p class="quick-overview"></p>
+                <a class="featured-button" href="../Article/article.html?id=gta-vi-preparation"><strong>Read Featured Post &rarr;</strong></a>
             </div>
         </div>
         <div class="latest-post" id="posts">
             <h3>Latest posts</h3>
             <nav class="navbar-post">
                 <div><a href="#posts">All posts</a></div>
-                <div><a href="">Reviews</a></div>
-                <div><a href="">Guides</a></div>
-                <div><a href="">Strategy</a></div>
+                <div><a href="#posts">Reviews</a></div>
+                <div><a href="#posts">Guides</a></div>
+                <div><a href="#posts">Strategy</a></div>
             </nav>
             </div>
-            <div class="recent-post">
-                <div class="game-card">
-                    <div class="game-card-media">
-                        <img src="../fortnite_image.jpg"
-                        alt="Fortnite Storm">
-                    </div>
-                    <div class="game-card-content">
-                        <p class="game-card-path">STRATEGY / Fortnite</p>
-                        <h4><strong>How the Storm Changes Every Match</strong></h4>
-                        <p>How timing and positioning can decide a match.</p>
-                        <a href="../fortnite.html">Read post &rarr;</a>
-                    </div>
-                </div>
-                <div class="game-card">
-                    <div class="game-card-media">
-                        <img src="../GTA V picture.jpeg"
-                        alt="Grand Theft Auto V Los Santos">
-                    </div>
-                    <div class="game-card-content">
-                        <p class="game-card-path">REVIEW / Grand Theft Auto V</p>
-                        <h4><strong>Why Los Santos Feels Alive</strong></h4>
-                        <p>A look at what makes its open world worth exploring.</p>
-                        <a href="../article.html">Read post &rarr;</a>
-                    </div>
-                </div>
-                <div class="game-card">
-                    <div class="game-card-media">
-                        <img src="../minecraft_image.jpg"
-                        alt="Minecraft World at Night">
-                    </div>
-                    <div class="game-card-content">
-                        <p class="game-card-path">GUIDE / Minecraft</p>
-                        <h4><strong>Surviving Your First Night</strong></h4>
-                        <p>What to gather and build before the sun goes down.</p>
-                        <a href="../minecraft.html">Read post &rarr;</a>
-                    </div>
-                </div>
-            </div>
-            <footer>Game Notes &middot;&MediumSpace;
-                <div> <a href="Home.html">Home</a></div>
-               <div><a href="#posts">&MediumSpace;/&MediumSpace;All posts</a></div>
-                <div><a href="">&MediumSpace;/&MediumSpace;About</a></div>
-            </footer>
-            </main>
+            <div class="recent-post" id="post-list" aria-live="polite"></div>
+<section class="live-deals">
+    <h3>Live Gaming Deals</h3>
+    <p>Discover current Steam game discounts.</p>
 
-            </body>
+    <p id="deals-status" role="status">Loading gaming deals...</p>
+
+    <div id="deals-list" class="deals-grid"></div>
+
+    <p class="deals-source">
+        Source: CheapShark |
+        Last updated: <span id="deals-updated">--</span>
+    </p>
+</section>
+    </main>
+    <footer class="site-footer">
+        <span>Game Notes ·</span>
+        <nav aria-label="Footer navigation">
+            <a href="Home.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="#posts">All posts</a>
+            <span aria-hidden="true">/</span>
+            <a href="#about">About</a>
+        </nav>
+    </footer>
+    <script src="../posts.js"></script>
+    <script src="../home.js"></script>
+    <script src="../deals.js"></script>
+</body>
 
 </html>
