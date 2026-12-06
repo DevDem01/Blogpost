@@ -62,7 +62,14 @@
         link.href = "../Article/article.html?id=" + encodeURIComponent(post.id);
         link.textContent = "Read post →";
 
-        content.append(path, title, summary, link);
+        const favoriteButton = document.createElement("button");
+        favoriteButton.className = "favorite-toggle";
+        favoriteButton.type = "button";
+        favoriteButton.dataset.postId = post.id;
+        favoriteButton.setAttribute("aria-pressed", "false");
+        favoriteButton.textContent = "Sign in to save";
+
+        content.append(path, title, summary, link, favoriteButton);
         card.append(media, content);
         return card;
     }

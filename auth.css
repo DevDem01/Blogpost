@@ -1,0 +1,78 @@
+.auth-panel {
+  color: var(--color-text-muted, #cbd5e1);
+  font-size: 13px;
+}
+
+.auth-panel [hidden] {
+  display: none !important;
+}
+
+.auth-panel form,
+.auth-panel [data-auth-session] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.auth-panel input,
+.auth-panel button,
+.favorite-toggle {
+  border: 1px solid #475569;
+  border-radius: 5px;
+  padding: 7px 9px;
+  font: inherit;
+}
+
+.auth-panel input {
+  min-width: 120px;
+  width: 140px;
+  color: var(--color-text, #f8fafc);
+  background: var(--color-background, #0f172a);
+}
+
+.auth-panel button,
+.favorite-toggle {
+  color: var(--color-text, #f8fafc);
+  background: #334155;
+  cursor: pointer;
+}
+
+.auth-panel button:hover,
+.favorite-toggle:hover:not(:disabled) {
+  background: #475569;
+}
+
+.auth-panel button:disabled,
+.favorite-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.auth-panel [data-auth-status] {
+  margin: 4px 0 0;
+  max-width: 420px;
+}
+
+.favorite-toggle {
+  margin-top: 12px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 800px) {
+  .auth-panel form,
+  .auth-panel [data-auth-session] {
+    align-items: stretch;
+  }
+}
