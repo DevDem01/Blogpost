@@ -24,7 +24,7 @@
             <nav class="nav-right">
                <div><a href="Home.html">Home</a></div>
                 <div><a href="#posts">All Posts</a></div>
-                <div><a href="#about">About</a></div>
+                <div><a href="../about.html">About</a></div>
                 <div class="auth-panel" data-auth-panel>
                     <form data-auth-form>
                         <label class="visually-hidden" for="home-email">Email</label>
@@ -42,7 +42,7 @@
                 </div>
             </nav>
         </div>
-        <div class="heading" id="about">
+        <div class="heading">
             <h1>Video game reviews, guides, and analysis</h1>
         </div>
         <div class="featured-card" data-featured-post="gta-vi-preparation">
@@ -57,16 +57,69 @@
                 <a class="featured-button" href="../Article/article.html?id=gta-vi-preparation"><strong>Read Featured Post &rarr;</strong></a>
             </div>
         </div>
+        <section class="author-workspace" data-author-workspace hidden aria-labelledby="author-workspace-title">
+            <h2 id="author-workspace-title">Author studio</h2>
+            <p class="author-status" data-author-status role="status" aria-live="polite"></p>
+            <div class="author-layout">
+                <aside class="drafts-panel" aria-labelledby="drafts-title">
+                    <div class="drafts-heading">
+                        <h3 id="drafts-title">Your drafts</h3>
+                        <button type="button" data-new-draft>New draft</button>
+                    </div>
+                    <ul data-draft-list></ul>
+                </aside>
+                <form class="post-editor" data-post-editor>
+                    <input type="hidden" name="id">
+                    <label>
+                        Title
+                        <input name="title" type="text" maxlength="160" required>
+                    </label>
+                    <div class="editor-row">
+                        <label>
+                            Game
+                            <input name="game" type="text" maxlength="100" required>
+                        </label>
+                        <label>
+                            Category
+                            <select name="category" required>
+                                <option value="Review">Review</option>
+                                <option value="Preview">Preview</option>
+                                <option value="Guide">Guide</option>
+                                <option value="Analysis">Analysis</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Summary
+                        <textarea name="summary" rows="2" maxlength="300" required></textarea>
+                    </label>
+                    <label>
+                        Cover image URL (optional)
+                        <input name="cover_image_url" type="url" inputmode="url">
+                    </label>
+                    <label>
+                        Article text
+                        <textarea name="body" rows="10" required></textarea>
+                    </label>
+                    <div class="editor-actions">
+                        <button type="submit" value="draft">Save draft</button>
+                        <button type="submit" value="publish">Publish</button>
+                    </div>
+                </form>
+            </div>
+        </section>
         <div class="latest-post" id="posts">
             <h3>Latest posts</h3>
-            <nav class="navbar-post">
-                <div><a href="#posts">All posts</a></div>
-                <div><a href="#posts">Reviews</a></div>
-                <div><a href="#posts">Guides</a></div>
-                <div><a href="#posts">Strategy</a></div>
+            <nav class="navbar-post" aria-label="Filter posts">
+                <button type="button" class="post-filter" data-post-filter="all" aria-pressed="true">All posts</button>
+                <button type="button" class="post-filter" data-post-filter="review" aria-pressed="false">Reviews</button>
+                <button type="button" class="post-filter" data-post-filter="preview" aria-pressed="false">Previews</button>
+                <button type="button" class="post-filter" data-post-filter="guide" aria-pressed="false">Guides</button>
+                <button type="button" class="post-filter" data-post-filter="analysis" aria-pressed="false">Analysis</button>
             </nav>
-            </div>
-            <div class="recent-post" id="post-list" aria-live="polite"></div>
+        </div>
+        <p class="posts-status" data-posts-status role="status" aria-live="polite"></p>
+        <div class="recent-post" id="post-list" aria-live="polite"></div>
 <section class="live-deals">
     <h3>Live Gaming Deals</h3>
     <p>Discover current Steam game discounts.</p>
@@ -88,12 +141,14 @@
             <span aria-hidden="true">/</span>
             <a href="#posts">All posts</a>
             <span aria-hidden="true">/</span>
-            <a href="#about">About</a>
+            <a href="../about.html">About</a>
         </nav>
     </footer>
     <script src="../posts.js"></script>
-    <script src="../home.js"></script>
+    <script type="module" src="../home.js"></script>
     <script src="../deals.js"></script>
+    <script type="module" src="../auth.js"></script>
+    <script type="module" src="../authoring.js"></script>
 </body>
 
 </html>

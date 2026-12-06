@@ -106,22 +106,45 @@
     gap: 10px;
 }
 
-.navbar-post>div:hover {
-    text-decoration-line: underline;
-    color: #67E8F9;
+.post-filter {
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 12px;
+    color: #CBD5E1;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.post-filter:hover,
+.post-filter[aria-pressed="true"] {
+    color: #0F172A;
+    background-color: #67E8F9;
+}
+
+.post-filter:focus-visible,
+.game-card a:focus-visible,
+.game-card button:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
 }
 
 .recent-post {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 20px;
-    margin: 20px;
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    margin: 20px auto;
 }
 
 .game-card {
     background-color: #1E293B;
     box-sizing: border-box;
     width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
 .game-card-media {
@@ -145,6 +168,142 @@
 
 .game-card-content {
     padding: 0 20px 20px;
+}
+
+.game-card-content h4 {
+    margin: 8px 0;
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.game-card[hidden] {
+    display: none;
+}
+
+.author-workspace {
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 22px;
+    color: #F8FAFC;
+    background-color: #1E293B;
+    border-radius: 10px;
+}
+
+.author-workspace[hidden] {
+    display: none;
+}
+
+.author-status,
+.posts-status {
+    color: #CBD5E1;
+}
+
+.author-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+    gap: 24px;
+}
+
+.drafts-panel,
+.post-editor {
+    min-width: 0;
+}
+
+.drafts-heading,
+.editor-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.drafts-heading {
+    justify-content: space-between;
+}
+
+.drafts-heading h3 {
+    margin: 0;
+}
+
+.drafts-panel ul {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.draft-link,
+.author-workspace button {
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 9px 12px;
+    color: #F8FAFC;
+    background-color: #334155;
+    font: inherit;
+    cursor: pointer;
+}
+
+.draft-link {
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.author-workspace button:hover {
+    background-color: #475569;
+}
+
+.post-editor {
+    display: grid;
+    gap: 12px;
+}
+
+.post-editor label {
+    display: grid;
+    gap: 5px;
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.post-editor input,
+.post-editor select,
+.post-editor textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 10px;
+    color: #F8FAFC;
+    background-color: #0F172A;
+    font: inherit;
+}
+
+.post-editor textarea {
+    resize: vertical;
+}
+
+.editor-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 0.6fr);
+    gap: 12px;
+}
+
+.editor-actions button[type="submit"]:last-child {
+    color: #0F172A;
+    background-color: #67E8F9;
+}
+
+.author-workspace button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.posts-status {
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    margin: 12px auto;
 }
 
 .game-card-path,
@@ -250,6 +409,20 @@ a:focus-visible,
         max-width: 100%;
         box-sizing: border-box;
     }
+
+    .recent-post {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .author-workspace {
+        padding: 16px;
+    }
+
+    .author-layout,
+    .editor-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
 }
 
 /* S2-05: Live Gaming Deals */
