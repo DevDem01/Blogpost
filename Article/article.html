@@ -7,6 +7,7 @@
   <title>Why Los Santos Feels Alive | Game Notes</title>
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="../auth.css">
 </head>
 <body>
 
@@ -18,6 +19,21 @@
       <a href="../Homepage/Home.html#posts">All Posts</a>
       <a href="../Homepage/Home.html#about">About</a>
     </nav>
+    <div class="auth-panel" data-auth-panel>
+      <form data-auth-form>
+        <label class="visually-hidden" for="article-email">Email</label>
+        <input id="article-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+        <label class="visually-hidden" for="article-password">Password</label>
+        <input id="article-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+        <button type="submit" data-auth-action="sign-in">Sign in</button>
+        <button type="submit" data-auth-action="sign-up">Create account</button>
+      </form>
+      <div data-auth-session hidden>
+        <span data-auth-user></span>
+        <button type="button" data-auth-action="sign-out">Sign out</button>
+      </div>
+      <p data-auth-status role="status" aria-live="polite"></p>
+    </div>
   </header>
 
   <main>
@@ -38,5 +54,6 @@
   </footer>
 <script src="../posts.js"></script>
 <script src="../article.js"></script>
+<script type="module" src="../auth.js"></script>
 </body>
 </html>
