@@ -67,7 +67,19 @@
             </nav>
             </div>
             <div class="recent-post" id="post-list" aria-live="polite"></div>
+<section class="live-deals">
+    <h3>Live Gaming Deals</h3>
+    <p>Discover current Steam game discounts.</p>
 
+    <p id="deals-status" role="status">Loading gaming deals...</p>
+
+    <div id="deals-list" class="deals-grid"></div>
+
+    <p class="deals-source">
+        Source: CheapShark |
+        Last updated: <span id="deals-updated">--</span>
+    </p>
+</section>
     </main>
     <footer class="site-footer">
         <span>Game Notes ·</span>
@@ -81,7 +93,7 @@
     </footer>
     <script src="../posts.js"></script>
     <script src="../home.js"></script>
-    <script type="module" src="../auth.js"></script>
+    <script src="../deals.js"></script>
 </body>
 
 </html>
