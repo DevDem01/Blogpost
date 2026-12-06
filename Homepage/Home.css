@@ -1,3 +1,4 @@
+
 .navbar {
     position: sticky;
     top: 0;
@@ -52,9 +53,7 @@
     flex-direction: column;
     padding: 10px;
     gap: 15px;
-
     align-items: flex-start;
-
 }
 
 .featured-media {
@@ -80,7 +79,6 @@
 
 .quick-overview,
 .path {
-
     color: #CBD5E1;
 }
 
@@ -95,8 +93,6 @@
     border-radius: 10px;
     padding: 15px;
     width: 250px;
-    max-width: 100%;
-
 }
 
 .featured-button:hover {
@@ -116,7 +112,6 @@
 .navbar-post>div:hover {
     text-decoration-line: underline;
     color: #67E8F9;
-
 }
 
 .recent-post {
@@ -168,7 +163,7 @@
 }
 
 .game-card-content>a:hover {
-    color: #67e8f97a
+    color: #67e8f97a;
 }
 
 @media (max-width: 600px) {
@@ -190,6 +185,63 @@
         flex-direction: column;
     }
 }
+
+/* S2-07: Advanced CSS Animations */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.featured-card,
+.recent-post {
+    animation: cardEntrance 0.5s ease-out;
+}
+
+.recent-post {
+    transition: box-shadow 0.3s ease;
+}
+
+.recent-post:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.featured-button,
+a {
+    transition: color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+a:focus-visible,
+.featured-button:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 4px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .featured-card,
+    .recent-post {
+        animation: none;
+        transition: none;
+    }
+
+    .featured-button,
+    a {
+        transition: none;
+    }
+}
+
 /* Mobile Layout Improvements */
 @media (max-width: 600px) {
     .navbar,

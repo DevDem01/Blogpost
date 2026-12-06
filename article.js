@@ -29,6 +29,14 @@
     document.title = post.title + " | Game Notes";
     addTextElement(article, "h1", post.title);
 
+    const favoriteButton = document.createElement("button");
+    favoriteButton.className = "favorite-toggle";
+    favoriteButton.type = "button";
+    favoriteButton.dataset.postId = post.id;
+    favoriteButton.setAttribute("aria-pressed", "false");
+    favoriteButton.textContent = "Sign in to save";
+    article.appendChild(favoriteButton);
+
     const metadata = document.createElement("p");
     metadata.className = "post-metadata";
     metadata.textContent = post.category + " · " + post.game;
