@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Golden tree over a misty fantasy landscape</title>
+  <desc id="description">An original illustration of a glowing tree above layered mountains and a winding path.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset="1" stop-color="#39495a"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffe9a3" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f6c75a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7c56e"/>
+      <stop offset="1" stop-color="#836b42"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="850" cy="210" r="220" fill="url(#glow)"/>
+  <path d="M0 400 180 260l145 121 150-188 175 196 148-125 165 135 137-104 100 90v290H0Z" fill="#243746"/>
+  <path d="m0 475 210-134 145 116 170-152 142 154 173-118 174 145 126-102 60 49v242H0Z" fill="#172a35"/>
+  <path d="M841 400c-7-80-18-155-27-224 24 65 43 118 46 188 18-61 47-105 89-148-36 59-57 118-63 184 35-45 75-72 129-92-51 31-91 70-117 121-11 21-18 45-22 70h-43c-1-32 2-65 8-99Z" fill="#e2bb58"/>
+  <path d="M0 570c195-87 347-69 493-24 110 34 182 38 272 5 124-46 267-45 435 31v93H0Z" fill="#101d26"/>
+  <path d="M527 675c12-90 76-153 135-201 38-31 63-65 76-112 1 57-10 101-40 145-38 56-94 101-101 168Z" fill="url(#path)" opacity=".9"/>
+  <g fill="#e9d8a2" opacity=".8">
+    <circle cx="180" cy="115" r="2"/><circle cx="270" cy="202" r="2"/><circle cx="430" cy="103" r="2"/>
+    <circle cx="640" cy="161" r="2"/><circle cx="1040" cy="116" r="2"/><circle cx="1100" cy="260" r="2"/>
+  </g>
+</svg>

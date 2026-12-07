@@ -10,7 +10,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
     <link rel="stylesheet" href="./Home.css">
+    <link rel="stylesheet" href="../auth.css">
 </head>
 
 <body>
@@ -21,55 +23,132 @@
             </nav>
             <nav class="nav-right">
                <div><a href="Home.html">Home</a></div>
-                <div><a href="">All Posts</a></div>
-                <div><a href="">About</a></div>
+                <div><a href="#posts">All Posts</a></div>
+                <div><a href="../about.html">About</a></div>
+                <div class="auth-panel" data-auth-panel>
+                    <form data-auth-form>
+                        <label class="visually-hidden" for="home-email">Email</label>
+                        <input id="home-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+                        <label class="visually-hidden" for="home-password">Password</label>
+                        <input id="home-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+                        <button type="submit" data-auth-action="sign-in">Sign in</button>
+                        <button type="submit" data-auth-action="sign-up">Create account</button>
+                    </form>
+                    <div data-auth-session hidden>
+                        <span data-auth-user></span>
+                        <button type="button" data-auth-action="sign-out">Sign out</button>
+                    </div>
+                    <p data-auth-status role="status" aria-live="polite"></p>
+                </div>
             </nav>
         </div>
-        <div class="heading" >
+        <div class="heading">
             <h1>Video game reviews, guides, and analysis</h1>
         </div>
-        <div class="featured-card">
+        <div class="featured-card" data-featured-post="gta-vi-preparation">
             <div class="left-content">
-                <div class="featured-media"><iframe title="Grand theft auto six image"
-                        src="https://giphy.com/embed/jMB6OVJDqhH5oHn4Bd" allowFullScreen></iframe></div>
-            </div>
-            <div class="right-content">
-                <p class="path">FEATURED / GTA VI</p>
-                <h2 class="right-header">Are you ready for the release of GTA VI?</h2>
-                <p class="quick-overview">These are some of the things you need to know in order to prepare.</p>
-                <button class="featured-button" type="button" onclick="window.location.href=''"><strong>Read Featured Post &rarr;</strong></button>
-            </div>
-        </div>
-        <div class="latest-post">
-            <h3>Latest posts</h3>
-            <nav class="navbar-post">
-                <div><a href="">All posts</a></div>
-                <div><a href="">Reviews</a></div>
-                <div><a href="">Guides</a></div>
-                <div><a href="">Strategy</a></div>
-            </nav>
-            </div>
-            <div class="recent-post">
-                <div class="game-card">
-                    <div class="game-card-media">
-                        <iframe src="https://giphy.com/embed/2sknT2y7kTwguxYNUF"
-                        title="Grand theft auto six image" class="giphy-embed" allowfullscreen></iframe>
-                    </div>
-                    <div class="game-card-content">
-                        <p class="game-card-path">REVIEW / GTA VI</p>
-                        <h4><strong>Why GTA VI is a must this year</strong></h4>
-                        <p>A look at whats to come.</p>
-                        <a href="">Read post &rarr;</a>
-                    </div>
+                <div class="featured-media">
                 </div>
             </div>
-            <footer>Game Notes &middot;&MediumSpace;
-                <div> <a href="Home.html">Home</a></div>
-               <div><a href="">&MediumSpace;/&MediumSpace;All posts</a></div>
-                <div><a href="">&MediumSpace;/&MediumSpace;About</a></div>
-            </footer>
-            </main>
-            
-            </body>
+            <div class="right-content">
+                <p class="path"></p>
+                <h2 class="right-header"></h2>
+                <p class="quick-overview"></p>
+                <a class="featured-button" href="../Article/article.html?id=gta-vi-preparation"><strong>Read Featured Post &rarr;</strong></a>
+            </div>
+        </div>
+        <section class="author-workspace" data-author-workspace hidden aria-labelledby="author-workspace-title">
+            <h2 id="author-workspace-title">Author studio</h2>
+            <p class="author-status" data-author-status role="status" aria-live="polite"></p>
+            <div class="author-layout">
+                <aside class="drafts-panel" aria-labelledby="drafts-title">
+                    <div class="drafts-heading">
+                        <h3 id="drafts-title">Your drafts</h3>
+                        <button type="button" data-new-draft>New draft</button>
+                    </div>
+                    <ul data-draft-list></ul>
+                </aside>
+                <form class="post-editor" data-post-editor>
+                    <input type="hidden" name="id">
+                    <label>
+                        Title
+                        <input name="title" type="text" maxlength="160" required>
+                    </label>
+                    <div class="editor-row">
+                        <label>
+                            Game
+                            <input name="game" type="text" maxlength="100" required>
+                        </label>
+                        <label>
+                            Category
+                            <select name="category" required>
+                                <option value="Review">Review</option>
+                                <option value="Preview">Preview</option>
+                                <option value="Guide">Guide</option>
+                                <option value="Analysis">Analysis</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Summary
+                        <textarea name="summary" rows="2" maxlength="300" required></textarea>
+                    </label>
+                    <label>
+                        Cover image URL (optional)
+                        <input name="cover_image_url" type="url" inputmode="url">
+                    </label>
+                    <label>
+                        Article text
+                        <textarea name="body" rows="10" required></textarea>
+                    </label>
+                    <div class="editor-actions">
+                        <button type="submit" value="draft">Save draft</button>
+                        <button type="submit" value="publish">Publish</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <div class="latest-post" id="posts">
+            <h3>Latest posts</h3>
+            <nav class="navbar-post" aria-label="Filter posts">
+                <button type="button" class="post-filter" data-post-filter="all" aria-pressed="true">All posts</button>
+                <button type="button" class="post-filter" data-post-filter="review" aria-pressed="false">Reviews</button>
+                <button type="button" class="post-filter" data-post-filter="preview" aria-pressed="false">Previews</button>
+                <button type="button" class="post-filter" data-post-filter="guide" aria-pressed="false">Guides</button>
+                <button type="button" class="post-filter" data-post-filter="analysis" aria-pressed="false">Analysis</button>
+            </nav>
+        </div>
+        <p class="posts-status" data-posts-status role="status" aria-live="polite"></p>
+        <div class="recent-post" id="post-list" aria-live="polite"></div>
+<section class="live-deals">
+    <h3>Live Gaming Deals</h3>
+    <p>Discover current Steam game discounts.</p>
+
+    <p id="deals-status" role="status">Loading gaming deals...</p>
+
+    <div id="deals-list" class="deals-grid"></div>
+
+    <p class="deals-source">
+        Source: CheapShark |
+        Last updated: <span id="deals-updated">--</span>
+    </p>
+</section>
+    </main>
+    <footer class="site-footer">
+        <span>Game Notes ·</span>
+        <nav aria-label="Footer navigation">
+            <a href="Home.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="#posts">All posts</a>
+            <span aria-hidden="true">/</span>
+            <a href="../about.html">About</a>
+        </nav>
+    </footer>
+    <script src="../posts.js"></script>
+    <script type="module" src="../home.js"></script>
+    <script src="../deals.js"></script>
+    <script type="module" src="../auth.js"></script>
+    <script type="module" src="../authoring.js"></script>
+</body>
 
 </html>
