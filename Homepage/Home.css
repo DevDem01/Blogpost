@@ -149,9 +149,7 @@
     object-fit: cover;
 }
 
-.game-card-media img {
-    object-fit: cover;
-}
+
 
 .game-card-content {
     padding: 0 20px 20px;
@@ -322,9 +320,7 @@
         min-height: 0;
     }
 
-    .recent-post {
-        flex-direction: column;
-    }
+    
 }
 
 /* S2-07: Advanced CSS Animations */
