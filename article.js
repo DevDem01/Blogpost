@@ -5,7 +5,7 @@ const posts = window.posts;
 const params = new URLSearchParams(window.location.search);
 const postId = params.get("id") || "gta-v-los-santos";
 const article = document.getElementById("post-content");
-
+// Reusable helper for creating and appending text elements.
 function addTextElement(parent, tagName, text) {
   const element = document.createElement(tagName);
   element.textContent = text;
@@ -54,7 +54,7 @@ function renderPost(post) {
     });
     article.appendChild(sectionElement);
   });
-
+  // Resolve related post IDs using the shared static post records.
   const relatedPosts = (post.relatedPostIds || []).map((relatedPostId) => {
     const relatedPost = posts.find((item) => item.id === relatedPostId);
     if (!relatedPost) {
@@ -83,7 +83,7 @@ function renderPost(post) {
 
   document.dispatchEvent(new CustomEvent("game-notes-posts-updated"));
 }
-
+// Check static posts first, then retrieve published articles from Supabase.
 async function loadArticle() {
   const staticPost = posts.find((item) => item.id === postId);
   if (staticPost) {
