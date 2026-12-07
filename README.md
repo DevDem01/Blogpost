@@ -166,6 +166,7 @@ The application has no access to a service-role key:
 the database enforces account ownership through
 row-level security for every favorites operation.
 
+
 ## Project Structure
 
 - `Homepage/Home.html` - Main homepage
@@ -177,11 +178,19 @@ row-level security for every favorites operation.
 - `about.html` - About page
 - `home.js` - Homepage functionality
 - `posts.js` - Shared post records
+- `post-utils.js` - Shared post utilities
 - `deals.js` - Live gaming data integration
 - `shared.css` - Shared website styling
+- `auth.css` - Authentication styling
+- `auth.js` - Authentication functionality
+- `authoring.js` - Author Studio functionality
+- `supabase-client.js` - Supabase client integration
 - `supabase-config.js` - Supabase configuration
 - `supabase/` - Database setup scripts
+- `package.json` - Project dependencies
+- `package-lock.json` - Dependency version tracking
 - `README.md` - Project documentation
+
 
 ## Testing
 
