@@ -1,3 +1,4 @@
+// Convert Supabase post records into the shared article format.
 export function mapAuthoredPost(row) {
   if (!Array.isArray(row.body)) {
     throw new Error(`Post "${row.id}" has an invalid body.`);
@@ -17,7 +18,7 @@ export function mapAuthoredPost(row) {
     relatedPostIds: Array.isArray(row.related_post_ids) ? row.related_post_ids : []
   };
 }
-
+// Convert article text into structured sections by splitting paragraphs.
 export function bodyTextToSections(text) {
   const paragraphs = text
     .split(/\r?\n\s*\r?\n/)
@@ -26,7 +27,7 @@ export function bodyTextToSections(text) {
 
   return [{ heading: "Article", paragraphs }];
 }
-
+// Convert structured article sections back into editable text.
 export function sectionsToBodyText(sections) {
   return sections
     .flatMap((section) => section.paragraphs)
