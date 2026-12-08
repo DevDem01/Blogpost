@@ -74,7 +74,7 @@ function createPostCard(post) {
     card.append(media, content);
     return card;
 }
-
+// Prevent duplicate posts and apply the currently selected category filter.
 function addPost(post) {
     if (postIds.has(post.id)) {
         return;
@@ -107,11 +107,11 @@ postFilters.forEach(function (filter) {
         filterPosts(filter.dataset.postFilter);
     });
 });
-
+// Update the homepage when an author publishes a new post.
 window.addEventListener("game-notes-post-published", (event) => {
     addPost(event.detail);
 });
-
+// Retrieve published author posts from Supabase and display them on the homepage.
 async function loadPublishedPosts() {
     if (!isSupabaseConfigured || !supabase) {
         postsStatus.textContent = "Published author posts require a configured Supabase project.";

@@ -120,19 +120,22 @@
         </div>
         <p class="posts-status" data-posts-status role="status" aria-live="polite"></p>
         <div class="recent-post" id="post-list" aria-live="polite"></div>
-<section class="live-deals">
-    <h3>Live Gaming Deals</h3>
-    <p>Discover current Steam game discounts.</p>
 
-    <p id="deals-status" role="status">Loading gaming deals...</p>
+        <!-- Live gaming deals populated by the CheapShark API -->
+        <section class="live-deals">
+            <h2>Live Gaming Deals</h2>
+            <p>Discover current Steam game discounts.</p>
 
-    <div id="deals-list" class="deals-grid"></div>
+            <p id="deals-status" role="status">Loading gaming deals...</p>
 
-    <p class="deals-source">
-        Source: CheapShark |
-        Last updated: <span id="deals-updated">--</span>
-    </p>
-</section>
+            <div id="deals-list" class="deals-grid"></div>
+
+            <p class="deals-source">
+                Source: CheapShark |
+                Last updated: <span id="deals-updated">--</span>
+            </p>
+        </section>
+
     </main>
     <footer class="site-footer">
         <span>Game Notes ·</span>

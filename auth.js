@@ -17,7 +17,7 @@ if (authPanel) {
   const setStatus = (message) => {
     status.textContent = message;
   };
-
+// Synchronize favorite buttons with the current user and saved posts.
   const updateFavoriteButtons = () => {
     document.querySelectorAll(".favorite-toggle[data-post-id]").forEach((button) => {
       const postId = button.dataset.postId;
@@ -42,6 +42,7 @@ if (authPanel) {
     if (error) {
       throw error;
     }
+    // Ignore outdated favorite results after an authentication change.
     if (generation !== refreshGeneration || userId !== activeUserId) {
       return;
     }
@@ -132,7 +133,7 @@ if (authPanel) {
         setStatus(`Could not sign out: ${error.message}`);
       }
     });
-
+// Handle favorite buttons on both existing and dynamically added posts.
     document.addEventListener("click", async (event) => {
       const button = event.target instanceof Element
         ? event.target.closest(".favorite-toggle[data-post-id]")
@@ -153,7 +154,7 @@ if (authPanel) {
         const result = wasSaved
           ? await supabase.from("favorites").delete().eq("user_id", activeUserId).eq("post_id", postId)
           : await supabase.from("favorites").insert({ user_id: activeUserId, post_id: postId });
-
+// Allow duplicate favorite records to be treated as already saved.
         if (result.error && result.error.code !== "23505") {
           throw result.error;
         }

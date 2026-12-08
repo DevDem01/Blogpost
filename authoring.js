@@ -44,6 +44,7 @@ if (workspace) {
     if (error) {
       throw error;
     }
+    // Ignore outdated draft results after a session change.
     if (generation !== loadGeneration || activeUserId !== userId) {
       return;
     }
@@ -138,6 +139,7 @@ if (workspace) {
       });
 
       try {
+        // Update an existing draft or insert a new post.
         const result = formData.get("id")
           ? await supabase
               .from("authored_posts")
@@ -161,6 +163,7 @@ if (workspace) {
 
         let successMessage;
         if (action === "published") {
+          // Notify the homepage so the published post appears immediately.
           window.dispatchEvent(new CustomEvent("game-notes-post-published", {
             detail: mapAuthoredPost(result.data)
           }));
@@ -187,7 +190,7 @@ if (workspace) {
         });
       }
     });
-
+// Keep the author workspace synchronized with authentication changes.
     supabase.auth.onAuthStateChange((_event, session) => {
       showSession(session);
     });
